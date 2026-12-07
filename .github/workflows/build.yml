@@ -10,7 +10,6 @@ on:
     paths-ignore:
       - "**/README.md"
       - "geo/**"
-      - "classical/**"
 
 jobs:
   build:
@@ -49,13 +48,11 @@ jobs:
         run: |
           git fetch origin main
           git rebase origin/main
-          rm -rf geo classical
+          rm -rf geo
           cp -r out/geo geo
-          if [ -d out/classical ]; then cp -r out/classical classical; fi
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A -- geo || true
-          git add -A -- classical || true
           if git diff --cached --quiet; then
             echo "No product changes"
           else

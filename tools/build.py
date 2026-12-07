@@ -9,11 +9,8 @@
 
 条目写法（domain）：  +.example.com = 后缀匹配；example.com = 全匹配
 条目写法（ipcidr）：  1.2.3.0/24 或 2001:db8::/32
-条目写法（classical）：不带目标的完整规则行，如 PROCESS-NAME,com.example.app
-  （进程名等规则只能用 classical 表达，mrs 装不下；这类集产出 .list 与 .yaml，不产 .mrs，
-  产出路径为 out/classical/<name>.list / <name>.yaml，条目保持写入顺序、不排序不剪枝）
 上游文件支持 .mrs / .yaml(payload) / .txt/.list 文本（DOMAIN-SUFFIX,、IP-CIDR, 等
-classical 行会被转成对应条目；DOMAIN-KEYWORD / 正则类条目无法进入 mrs，直接报错）。
+规则行会被转成对应条目；DOMAIN-KEYWORD / 正则类条目无法进入 mrs，直接报错）。
 
 产物布局与 bett-rules 的 meta 分支同构：
   out/geo/geosite/<name>.list + <name>.yaml + <name>.mrs   (domain)
@@ -83,18 +80,8 @@ def parse_ipcidr_line(line, origin):
     return line
 
 
-def parse_classical_line(line, origin):
-    line = line.strip().strip("'\"")
-    if not line or line.startswith("#"):
-        return None
-    if "," not in line:
-        fail(f"{origin}: classical 条目应为不带目标的规则行: {line}")
-    return line
-
-
 def parse_text_entries(text, behavior, origin):
-    parse = {"domain": parse_domain_line, "ipcidr": parse_ipcidr_line,
-             "classical": parse_classical_line}[behavior]
+    parse = {"domain": parse_domain_line, "ipcidr": parse_ipcidr_line}[behavior]
     out = []
     for line in text.splitlines():
         e = parse(line, origin)
@@ -111,8 +98,6 @@ def load_source(url, behavior, tmpdir, idx):
     except Exception as e:  # noqa: BLE001
         fail(f"下载上游失败 {url}: {e}")
     if name.endswith(".mrs"):
-        if behavior == "classical":
-            fail(f"{url}: classical 集不能使用 mrs 上游")
         txt = path + ".txt"
         convert(behavior, "mrs", path, txt)
         with open(txt, encoding="utf-8") as f:
@@ -171,8 +156,8 @@ def build_set(set_dir, out_dir, tmpdir):
         meta = yaml.safe_load(f)
     name = meta["name"]
     behavior = meta["behavior"]
-    if behavior not in ("domain", "ipcidr", "classical"):
-        fail(f"{name}: behavior 只支持 domain / ipcidr / classical，实际 {behavior}")
+    if behavior not in ("domain", "ipcidr"):
+        fail(f"{name}: behavior 只支持 domain / ipcidr，实际 {behavior}")
 
     base = []
     for i, url in enumerate(meta.get("sources") or []):
@@ -193,30 +178,20 @@ def build_set(set_dir, out_dir, tmpdir):
     if behavior == "domain":
         entries = prune_domain(entries)
         lines = render_domain(entries)
-    elif behavior == "ipcidr":
+    else:
         lines = render_ipcidr(entries)
-    else:  # classical：保持写入顺序，仅去重
-        lines = list(dict.fromkeys(entries))
     if not lines:
         fail(f"{name}: 构建结果为空，拒绝产出")
 
-    if behavior == "classical":
-        dest_dir = os.path.join(out_dir, "classical")
-        os.makedirs(dest_dir, exist_ok=True)
-        with open(os.path.join(dest_dir, f"{name}.list"), "w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
-        with open(os.path.join(dest_dir, f"{name}.yaml"), "w", encoding="utf-8") as f:
-            f.write(render_yaml(lines))
-    else:
-        sub = "geosite" if behavior == "domain" else "geoip"
-        dest_dir = os.path.join(out_dir, "geo", sub)
-        os.makedirs(dest_dir, exist_ok=True)
-        list_path = os.path.join(dest_dir, f"{name}.list")
-        with open(list_path, "w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
-        with open(os.path.join(dest_dir, f"{name}.yaml"), "w", encoding="utf-8") as f:
-            f.write(render_yaml(lines))
-        convert(behavior, "text", list_path, os.path.join(dest_dir, f"{name}.mrs"))
+    sub = "geosite" if behavior == "domain" else "geoip"
+    dest_dir = os.path.join(out_dir, "geo", sub)
+    os.makedirs(dest_dir, exist_ok=True)
+    list_path = os.path.join(dest_dir, f"{name}.list")
+    with open(list_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    with open(os.path.join(dest_dir, f"{name}.yaml"), "w", encoding="utf-8") as f:
+        f.write(render_yaml(lines))
+    convert(behavior, "text", list_path, os.path.join(dest_dir, f"{name}.mrs"))
     print(f"{name} ({behavior}): 基底 {n_upstream} 条，-{n_removed} +{n_added}，最终 {len(lines)} 条")
 
 
