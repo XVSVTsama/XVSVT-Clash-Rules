@@ -123,9 +123,8 @@ rule-providers:
 ```
 rules/<name>/
   meta.yaml    必需：name、behavior(domain 或 ipcidr)、description、sources(上游地址列表，可为空)
-  entries.txt  可选：本地基底条目（无上游的纯自维护集把条目写这里；有上游时与上游合并）
-  add.txt      可选：在基底之上追加的条目
-  remove.txt   可选：从基底中剔除的条目，须与基底条目逐字一致才生效
+  add.txt      可选：在上游之上追加的条目；无上游的纯自维护集把全部条目写这里
+  remove.txt   可选：从上游中剔除的条目，须与上游条目逐字一致才生效
 ```
 
 条目写法：
@@ -134,7 +133,7 @@ rules/<name>/
 - ipcidr 集：一行一个 CIDR，如 `1.2.3.0/24`
 - 上游文件支持 `.mrs`、`.yaml`（payload 形式）与 `.txt`/`.list` 文本；文本里的 `DOMAIN-SUFFIX,`、`DOMAIN,`、`IP-CIDR,` 行会被转成对应条目。`DOMAIN-KEYWORD`、正则类条目无法进入 mrs，构建会直接报错
 
-构建顺序：合并全部上游与 `entries.txt` → 减 `remove.txt` → 加 `add.txt` → 去重，并去掉被 `+.` 父域名覆盖的冗余条目 → 排序产出。
+构建顺序：合并全部上游 → 减 `remove.txt` → 加 `add.txt` → 去重，并去掉被 `+.` 父域名覆盖的冗余条目 → 排序产出。
 
 <a id="ruleset-overlap"></a>
 

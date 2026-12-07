@@ -3,9 +3,8 @@
 
 每个规则集是 rules/<name>/ 一个目录：
   meta.yaml    name / behavior(domain|ipcidr) / description / sources(上游地址列表，可空)
-  entries.txt  本地基底条目（无上游的纯自维护集用它；有上游时与上游合并）
-  add.txt      要追加的条目
-  remove.txt   要剔除的条目（与基底条目逐字一致才生效）
+  add.txt      要追加的条目（无上游的纯自维护集把全部条目写这里）
+  remove.txt   要剔除的条目（与上游条目逐字一致才生效）
 
 条目写法（domain）：  +.example.com = 后缀匹配；example.com = 全匹配
 条目写法（ipcidr）：  1.2.3.0/24 或 2001:db8::/32
@@ -162,14 +161,14 @@ def build_set(set_dir, out_dir, tmpdir):
     base = []
     for i, url in enumerate(meta.get("sources") or []):
         base.extend(load_source(url, behavior, tmpdir, i))
-    base.extend(load_local(os.path.join(set_dir, "entries.txt"), behavior))
-    n_upstream = len(set(base))
+    base = list(dict.fromkeys(base))
+    n_upstream = len(base)
 
     remove = set(load_local(os.path.join(set_dir, "remove.txt"), behavior))
     add = load_local(os.path.join(set_dir, "add.txt"), behavior)
 
-    entries = [e for e in dict.fromkeys(base) if e not in remove]
-    n_removed = n_upstream - len({e for e in dict.fromkeys(base) if e not in remove})
+    entries = [e for e in base if e not in remove]
+    n_removed = n_upstream - len(entries)
     before_add = len(entries)
     entries.extend(add)
     entries = list(dict.fromkeys(entries))
