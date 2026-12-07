@@ -2,9 +2,9 @@
 """逐集构建器：同步上游 → 减 remove.txt → 加 add.txt → 去冗余 → 产出 .list(text) / .yaml / .mrs 三种格式。
 
 每个规则集是 rules/<name>/ 一个目录：
-  meta.yaml    name / behavior(domain|ipcidr) / description / sources(上游地址列表，可空)
-  add.txt      要追加的条目（无上游的纯自维护集把全部条目写这里）
-  remove.txt   要剔除的条目（与上游条目逐字一致才生效）
+  manifest.yaml  name / behavior(domain|ipcidr) / description / sources(上游地址列表，可空)
+  add.txt        要追加的条目（无上游的纯自维护集把全部条目写这里）
+  remove.txt     要剔除的条目（与上游条目逐字一致才生效）
 
 条目写法（domain）：  +.example.com = 后缀匹配；example.com = 全匹配
 条目写法（ipcidr）：  1.2.3.0/24 或 2001:db8::/32
@@ -151,15 +151,15 @@ def render_yaml(lines):
 
 
 def build_set(set_dir, out_dir, tmpdir):
-    with open(os.path.join(set_dir, "meta.yaml"), encoding="utf-8") as f:
-        meta = yaml.safe_load(f)
-    name = meta["name"]
-    behavior = meta["behavior"]
+    with open(os.path.join(set_dir, "manifest.yaml"), encoding="utf-8") as f:
+        manifest = yaml.safe_load(f)
+    name = manifest["name"]
+    behavior = manifest["behavior"]
     if behavior not in ("domain", "ipcidr"):
         fail(f"{name}: behavior 只支持 domain / ipcidr，实际 {behavior}")
 
     base = []
-    for i, url in enumerate(meta.get("sources") or []):
+    for i, url in enumerate(manifest.get("sources") or []):
         base.extend(load_source(url, behavior, tmpdir, i))
     base = list(dict.fromkeys(base))
     n_upstream = len(base)
@@ -201,7 +201,7 @@ def main():
     args = ap.parse_args()
     sets = sorted(
         d for d in os.listdir(args.rules_dir)
-        if os.path.exists(os.path.join(args.rules_dir, d, "meta.yaml"))
+        if os.path.exists(os.path.join(args.rules_dir, d, "manifest.yaml"))
     )
     if not sets:
         fail(f"{args.rules_dir} 下没有任何规则集")

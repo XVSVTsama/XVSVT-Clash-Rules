@@ -122,9 +122,9 @@ rule-providers:
 
 ```
 rules/<name>/
-  meta.yaml    必需：name、behavior(domain 或 ipcidr)、description、sources(上游地址列表，可为空)
-  add.txt      可选：在上游之上追加的条目；无上游的纯自维护集把全部条目写这里
-  remove.txt   可选：从上游中剔除的条目，须与上游条目逐字一致才生效
+  manifest.yaml  必需：name、behavior(domain 或 ipcidr)、description、sources(上游地址列表，可为空)
+  add.txt        可选：在上游之上追加的条目；无上游的纯自维护集把全部条目写这里
+  remove.txt     可选：从上游中剔除的条目，须与上游条目逐字一致才生效
 ```
 
 条目写法：
@@ -227,7 +227,7 @@ MIHOMO_BIN=/path/to/mihomo python3 tools/build.py --out out
 - [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)
 - [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo)
 
-流水线形态参考了 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 与 [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) 的「上游同步 + 增删名单 + 产物分支」做法；mrs 编解码由 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 官方内核的 `convert-ruleset` 完成。各规则集的上游来源见各自 `meta.yaml`。
+流水线形态参考了 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 与 [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) 的「上游同步 + 增删名单 + 产物分支」做法；mrs 编解码由 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 官方内核的 `convert-ruleset` 完成。各规则集的上游来源见各自 `manifest.yaml`。
 
 ### 规则集作者与原项目
 
