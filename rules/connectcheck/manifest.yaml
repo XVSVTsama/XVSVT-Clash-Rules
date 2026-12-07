@@ -2,4 +2,5 @@ name: connectcheck
 behavior: domain
 description: 同步 bett-rules connectivity-check
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/connectivity-check.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/connectivity-check.mrs

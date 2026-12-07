@@ -2,4 +2,5 @@ name: telegramcidr
 behavior: ipcidr
 description: 同步 reddishJade telegram@ip
 sources:
-  - https://raw.githubusercontent.com/reddishJade/private_proxy/main/Mihomo/Provider/telegram%40ip.mrs
+  mrs:
+    - https://raw.githubusercontent.com/reddishJade/private_proxy/main/Mihomo/Provider/telegram%40ip.mrs

@@ -2,14 +2,16 @@
 """逐集构建器：同步上游 → 减 remove.txt → 加 add.txt → 去冗余 → 产出 .list(text) / .yaml / .mrs 三种格式。
 
 每个规则集是 rules/<name>/ 一个目录：
-  manifest.yaml  name / behavior(domain|ipcidr) / description / sources(上游地址列表，可空)
+  manifest.yaml  name / behavior(domain|ipcidr) / description / sources(上游地址按格式分组：
+                 text / yaml / mrs 三个键，有哪种写哪种、没有的键不写；无上游写 sources: [])
   add.txt        要追加的条目（无上游的纯自维护集把全部条目写这里）
   remove.txt     要剔除的条目（与上游条目逐字一致才生效）
 
 条目写法（domain）：  +.example.com = 后缀匹配；example.com = 全匹配
 条目写法（ipcidr）：  1.2.3.0/24 或 2001:db8::/32
-上游文件支持 .mrs / .yaml(payload) / .txt/.list 文本（DOMAIN-SUFFIX,、IP-CIDR, 等
-规则行会被转成对应条目；DOMAIN-KEYWORD / 正则类条目无法进入 mrs，直接报错）。
+上游格式由 sources 的分组键显式声明，按声明解析、不猜后缀与内容：mrs 用内核解码，
+yaml 只认 payload 形式，text 逐行解析（DOMAIN-SUFFIX,、IP-CIDR, 等规则行会被转成
+对应条目；DOMAIN-KEYWORD / 正则类条目无法进入 mrs，直接报错）。
 
 产物布局与 bett-rules 的 meta 分支同构：
   out/geo/geosite/<name>.list + <name>.yaml + <name>.mrs   (domain)
@@ -89,21 +91,23 @@ def parse_text_entries(text, behavior, origin):
     return out
 
 
-def load_source(url, behavior, tmpdir, idx):
+def load_source(url, fmt, behavior, tmpdir, idx):
     name = url.split("?")[0].rstrip("/").split("/")[-1] or f"source{idx}"
     path = os.path.join(tmpdir, f"src{idx}_{name}")
     try:
         fetch(url, path)
     except Exception as e:  # noqa: BLE001
         fail(f"下载上游失败 {url}: {e}")
-    if name.endswith(".mrs"):
+    if fmt == "mrs":
         txt = path + ".txt"
         convert(behavior, "mrs", path, txt)
         with open(txt, encoding="utf-8") as f:
             return parse_text_entries(f.read(), behavior, url)
     with open(path, encoding="utf-8", errors="replace") as f:
         content = f.read()
-    if "payload:" in content:
+    if fmt == "yaml":
+        if "payload:" not in content:
+            fail(f"{url}: 声明为 yaml 的上游不含 payload:")
         try:
             data = yaml.safe_load(content)
             payload = (data or {}).get("payload") or []
@@ -158,9 +162,19 @@ def build_set(set_dir, out_dir, tmpdir):
     if behavior not in ("domain", "ipcidr"):
         fail(f"{name}: behavior 只支持 domain / ipcidr，实际 {behavior}")
 
+    sources = manifest.get("sources") or {}
+    if not isinstance(sources, dict):
+        fail(f"{name}: sources 须按格式分组（text / yaml / mrs），无上游写 sources: []")
     base = []
-    for i, url in enumerate(manifest.get("sources") or []):
-        base.extend(load_source(url, behavior, tmpdir, i))
+    idx = 0
+    for fmt, urls in sources.items():
+        if fmt not in ("text", "yaml", "mrs"):
+            fail(f"{name}: sources 不支持的格式键 {fmt}（只支持 text / yaml / mrs）")
+        if not isinstance(urls, list):
+            fail(f"{name}: sources.{fmt} 须是地址列表")
+        for url in urls:
+            base.extend(load_source(url, fmt, behavior, tmpdir, idx))
+            idx += 1
     base = list(dict.fromkeys(base))
     n_upstream = len(base)
 

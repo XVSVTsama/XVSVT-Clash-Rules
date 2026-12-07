@@ -2,4 +2,5 @@ name: proxy@direct
 behavior: domain
 description: 同步 echs-top proxy@direct
 sources:
-  - https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/proxy@direct.mrs
+  mrs:
+    - https://raw.githubusercontent.com/echs-top/proxy/main/mrs/domain/proxy@direct.mrs

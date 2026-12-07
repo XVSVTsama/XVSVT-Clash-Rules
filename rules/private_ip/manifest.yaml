@@ -2,4 +2,5 @@ name: private_ip
 behavior: ipcidr
 description: 同步 bett-rules geoip private
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/private.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/private.mrs

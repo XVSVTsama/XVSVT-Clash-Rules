@@ -2,6 +2,7 @@ name: google
 behavior: domain
 description: Google 合并集：同步 bett-rules google/google-gemini 与 DustinWin google-cn 并去重
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/google.mrs
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/google-gemini.mrs
-  - https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/google-cn.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/google.mrs
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/google-gemini.mrs
+    - https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/google-cn.mrs

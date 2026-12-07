@@ -2,4 +2,5 @@ name: TikTok
 behavior: domain
 description: 同步 DustinWin tiktok
 sources:
-  - https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/tiktok.mrs
+  mrs:
+    - https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/tiktok.mrs

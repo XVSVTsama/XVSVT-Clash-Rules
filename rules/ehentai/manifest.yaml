@@ -2,4 +2,5 @@ name: ehentai
 behavior: domain
 description: 同步 bett-rules ehentai
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/ehentai.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/ehentai.mrs

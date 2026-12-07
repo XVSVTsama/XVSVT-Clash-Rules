@@ -2,4 +2,5 @@ name: pixiv
 behavior: domain
 description: 同步 bett-rules pixiv
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/pixiv.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/pixiv.mrs

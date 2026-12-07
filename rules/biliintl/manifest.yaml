@@ -2,4 +2,5 @@ name: biliintl
 behavior: domain
 description: 同步 bett-rules biliintl
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/biliintl.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/biliintl.mrs

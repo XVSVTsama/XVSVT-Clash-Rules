@@ -2,4 +2,5 @@ name: category-speedtest@cn
 behavior: domain
 description: 同步 bett-rules category-speedtest@cn
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-speedtest@cn.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-speedtest@cn.mrs

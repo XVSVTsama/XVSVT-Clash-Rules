@@ -2,4 +2,5 @@ name: spotify
 behavior: domain
 description: 同步 bett-rules spotify
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/spotify.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/spotify.mrs

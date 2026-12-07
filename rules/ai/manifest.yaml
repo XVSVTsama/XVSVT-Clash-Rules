@@ -2,4 +2,5 @@ name: ai
 behavior: domain
 description: 同步 bett-rules category-ai-!cn，叠加自维护补充条目（原 ai-extra）
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-ai-!cn.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-ai-!cn.mrs

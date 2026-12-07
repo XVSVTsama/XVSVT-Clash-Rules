@@ -2,4 +2,5 @@ name: microsoft
 behavior: domain
 description: 同步 bett-rules microsoft
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/microsoft.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/microsoft.mrs

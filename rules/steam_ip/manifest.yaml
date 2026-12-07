@@ -2,4 +2,5 @@ name: steam_ip
 behavior: ipcidr
 description: 同步 bett-rules geoip steam
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/steam.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/steam.mrs

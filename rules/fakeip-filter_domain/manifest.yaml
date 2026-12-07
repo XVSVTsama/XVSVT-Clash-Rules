@@ -2,4 +2,5 @@ name: fakeip-filter_domain
 behavior: domain
 description: 同步 DustinWin fakeip-filter
 sources:
-  - https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/fakeip-filter.mrs
+  mrs:
+    - https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/fakeip-filter.mrs

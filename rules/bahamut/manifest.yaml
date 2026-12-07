@@ -2,4 +2,5 @@ name: bahamut
 behavior: domain
 description: 同步 bett-rules bahamut
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/bahamut.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/bahamut.mrs

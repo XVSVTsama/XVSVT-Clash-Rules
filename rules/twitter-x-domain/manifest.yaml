@@ -2,4 +2,5 @@ name: twitter-x-domain
 behavior: domain
 description: 同步 bett-rules twitter
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/twitter.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/twitter.mrs

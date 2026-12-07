@@ -2,4 +2,5 @@ name: abema
 behavior: domain
 description: 同步 bett-rules abema
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/abema.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/abema.mrs

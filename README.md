@@ -122,7 +122,7 @@ rule-providers:
 
 ```
 rules/<name>/
-  manifest.yaml  必需：name、behavior(domain 或 ipcidr)、description、sources(上游地址列表，可为空)
+  manifest.yaml  必需：name、behavior(domain 或 ipcidr)、description、sources(上游地址按格式分组：text / yaml / mrs 三个键，有哪种写哪种、没有的键不写；无上游写 sources: [])
   add.txt        可选：在上游之上追加的条目；无上游的纯自维护集把全部条目写这里
   remove.txt     可选：从上游中剔除的条目，须与上游条目逐字一致才生效
 ```
@@ -131,7 +131,7 @@ rules/<name>/
 
 - domain 集：`+.example.com` 表示后缀匹配，`example.com` 表示全匹配，一行一条，`#` 开头为注释
 - ipcidr 集：一行一个 CIDR，如 `1.2.3.0/24`
-- 上游文件支持 `.mrs`、`.yaml`（payload 形式）与 `.txt`/`.list` 文本；文本里的 `DOMAIN-SUFFIX,`、`DOMAIN,`、`IP-CIDR,` 行会被转成对应条目。`DOMAIN-KEYWORD`、正则类条目无法进入 mrs，构建会直接报错
+- 上游格式由 `sources` 的分组键显式声明，按声明解析、不猜后缀与内容：`mrs` 用内核解码，`yaml` 只认 payload 形式，`text` 逐行解析；文本里的 `DOMAIN-SUFFIX,`、`DOMAIN,`、`IP-CIDR,` 行会被转成对应条目。`DOMAIN-KEYWORD`、正则类条目无法进入 mrs，构建会直接报错
 
 构建顺序：合并全部上游 → 减 `remove.txt` → 加 `add.txt` → 去重，并去掉被 `+.` 父域名覆盖的冗余条目 → 排序产出。
 

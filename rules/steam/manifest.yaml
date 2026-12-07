@@ -2,4 +2,5 @@ name: steam
 behavior: domain
 description: 同步 bett-rules steam
 sources:
-  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/steam.mrs
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/steam.mrs
