@@ -101,6 +101,70 @@ rules/<name>/
 
 构建顺序：合并全部上游与 `entries.txt` → 减 `remove.txt` → 加 `add.txt` → 去重，并去掉被 `+.` 父域名覆盖的冗余条目 → 排序产出。
 
+<a id="ruleset-overlap"></a>
+
+<br>
+
+<h2 align="center">🧮 规则集重合关系（额外说明）</h2>
+
+<br>
+
+本小节不属于 YAML 或脚本单方面的说明：本仓库引用的规则集来自多个上游，彼此存在规则集与规则集之间的覆盖重合。下面按重合的集合分组，全部用韦恩图说明。
+
+**1. 国内直连内部的来源重合**
+
+```mermaid
+venn-beta
+  set G["geolocation-cn（bett-rules）"]
+  set A["cn-additional（353355 国内补充）"]
+  set S["apple-cn / microsoft-cn / games-cn（DustinWin 平台国内集）"]
+  union G,A
+  union G,S
+```
+
+`geolocation-cn` 与 `cn-additional` 有 2564 条完全重合、与 `games-cn` 有 310 条；`cn-additional` 与 `games-cn` 有 194 条；`apple-cn`、`microsoft-cn` 与其余三个各只有 1 条交集。五者同指 `DIRECT`，重合只增加体积，不改变结果。规则段里另有两条补充直连：`DOMAIN-SUFFIX,ac.cn`（中科院各所等 `*.ac.cn`）与 `DOMAIN-SUFFIX,xdf.cn`。
+
+**2. 直连规则集与海外组规则集**
+
+```mermaid
+venn-beta
+  set E["国内直连五件套"]
+  set P["apple（bett-rules）"]
+  set M["microsoft（bett-rules）"]
+  union E,P
+  union E,M
+```
+
+`apple` \/ `microsoft` 的国内部分落在 `apple-cn` \/ `microsoft-cn` 里，`rules` 把国内直连五件套排在海外组之前，重合部分先走 `DIRECT`；`games` 与 `games-cn` 同理。
+
+**3. 出海域名集的多个来源**
+
+```mermaid
+venn-beta
+  set X["proxy（DustinWin 代理域名集）"]
+  set G["gfw（GFW 域名集）"]
+  set O["google（bett-rules Google 域名集）"]
+  union X,G
+  union X,O
+  union G,O
+```
+
+`proxy`、`gfw` 同指 `🌍 PROXY`；`google`、`google-cn` 指向 `🔎 Google`，且这组规则排在 `🤖 AI大模型` 之前，因此 Google 域名不会被 `proxy`、`gfw` 抢先匹配。
+
+**4. Twitter 的两套规则集**
+
+```mermaid
+venn-beta
+  set D["twitter-x-domain（bett-rules）"]
+  set I["twitter-x-ip（bett-rules）"]
+```
+
+`twitter-x-domain` 与 `twitter-x-ip` 分别承载域名与 IP 条目，均取自 bett-rules。此前另有 ipcidr 类型的 `twitter-x-ipcidr`：其前身是 classical 类型的聚合集，实际生效的是其中 8 条 IP 段；该集先后改用 MagicRule、bett-rules 的 geoip/twitter 数据，最终与 `twitter-x-ip` 指向同一文件、内容重复，现已移除，Twitter 的 IP 分流由 `twitter-x-ip` 承担。
+
+> 以上重合关系按各规则集的覆盖范围与来源判断（依据取自 `mihomo.yaml` 的 `rules:` 引用与注释）。
+
+---
+
 ## 构建
 
 - 自动：GitHub Actions 每日 06:30（UTC+8）定时构建，推送 `main`（改 README 除外）或手动触发也会构建，结果强推到 `meta` 分支
@@ -114,3 +178,17 @@ MIHOMO_BIN=/path/to/mihomo python3 tools/build.py --out out
 ## 致谢
 
 流水线形态参考了 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 与 [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) 的「上游同步 + 增删名单 + 产物分支」做法；mrs 编解码由 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 官方内核的 `convert-ruleset` 完成。各规则集的上游来源见各自 `meta.yaml`。
+
+规则集作者与原项目（自 XVSVT-Clash-Config 的致谢迁移而来）：
+
+- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)
+- [DustinWin/ruleset_geodata](https://github.com/DustinWin/ruleset_geodata)
+- [echs-top/proxy](https://github.com/echs-top/proxy)
+- [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules)
+- [reddishJade/private_proxy](https://github.com/reddishJade/private_proxy)
+- [Accademia/Additional_Rule_For_Clash](https://github.com/Accademia/Additional_Rule_For_Clash)
+- [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（作者已在 [#1747](https://github.com/blackmatrix7/ios_rule_script/issues/1747) 宣布迁移，原仓库将于 2026 年底彻底停止自动更新；最后自动提交停在 2026-10-28）
+- [magical404/MagicRule](https://github.com/magical404/MagicRule)（`ios_rule_script` 的接续仓库，随缘更新）
+- [static-file-global.353355.xyz](https://static-file-global.353355.xyz/rules/cn-additional-list.mrs)
+
