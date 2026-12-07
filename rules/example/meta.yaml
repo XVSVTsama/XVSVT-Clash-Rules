@@ -1,0 +1,5 @@
+name: example
+behavior: domain
+description: 示例集：上游取 bett-rules 的 netflix，演示同步上游 + 自定义增删的完整流程
+sources:
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/netflix.mrs

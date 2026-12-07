@@ -1,0 +1,59 @@
+# XVSVT-Clash-Rules
+
+个人维护的 mihomo 规则集仓库。每个规则集可以同步上游、在上游基础上自定义增删条目，由 GitHub Actions 每日自动重建，产出 mihomo 的 `.mrs` 规则集（同时保留文本 `.list`）。
+
+## 产物
+
+构建产物发布在 `meta` 分支，布局与 bett-rules 一致：
+
+| 类型 | 路径 |
+| --- | --- |
+| 域名集 | `geo/geosite/<name>.mrs`、`geo/geosite/<name>.list` |
+| IP 集 | `geo/geoip/<name>.mrs`、`geo/geoip/<name>.list` |
+
+在 mihomo 配置里引用（以 `example` 为例）：
+
+```yaml
+rule-providers:
+  example:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/example.mrs"
+    path: ./ruleset/example.mrs
+    interval: 86400
+```
+
+## 规则集的组织
+
+每个规则集是 `rules/` 下的一个目录：
+
+```
+rules/<name>/
+  meta.yaml    必需：name、behavior(domain 或 ipcidr)、description、sources(上游地址列表，可为空)
+  entries.txt  可选：本地基底条目（无上游的纯自维护集把条目写这里；有上游时与上游合并）
+  add.txt      可选：在基底之上追加的条目
+  remove.txt   可选：从基底中剔除的条目，须与基底条目逐字一致才生效
+```
+
+条目写法：
+
+- domain 集：`+.example.com` 表示后缀匹配，`example.com` 表示全匹配，一行一条，`#` 开头为注释
+- ipcidr 集：一行一个 CIDR，如 `1.2.3.0/24`
+- 上游文件支持 `.mrs`、`.yaml`（payload 形式）与 `.txt`/`.list` 文本；文本里的 `DOMAIN-SUFFIX,`、`DOMAIN,`、`IP-CIDR,` 行会被转成对应条目。`DOMAIN-KEYWORD`、正则类条目无法进入 mrs，构建会直接报错
+
+构建顺序：合并全部上游与 `entries.txt` → 减 `remove.txt` → 加 `add.txt` → 去重，并去掉被 `+.` 父域名覆盖的冗余条目 → 排序产出。
+
+## 构建
+
+- 自动：GitHub Actions 每日 06:30（UTC+8）定时构建，推送 `main`（改 README 除外）或手动触发也会构建，结果强推到 `meta` 分支
+- 本地：需要官方 mihomo 二进制做 mrs 编解码
+
+```bash
+pip install pyyaml
+MIHOMO_BIN=/path/to/mihomo python3 tools/build.py --out out
+```
+
+## 致谢
+
+流水线形态参考了 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 与 [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) 的「上游同步 + 增删名单 + 产物分支」做法；mrs 编解码由 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 官方内核的 `convert-ruleset` 完成。各规则集的上游来源见各自 `meta.yaml`。

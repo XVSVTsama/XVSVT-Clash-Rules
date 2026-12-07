@@ -1,0 +1,56 @@
+name: Build rules
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 22 * * *" # 每日 06:30 (UTC+8)，与上游 meta-rules-dat / bett-rules 同步节奏一致
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "**/README.md"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python deps
+        run: pip install pyyaml
+
+      - name: Download official mihomo (for convert-ruleset)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          url=$(curl -sSL -H "Authorization: Bearer $GH_TOKEN" \
+            https://api.github.com/repos/MetaCubeX/mihomo/releases/latest \
+            | jq -r '.assets[].browser_download_url' \
+            | grep -E 'mihomo-linux-amd64-compatible-.*\.gz$' | head -1)
+          echo "mihomo asset: $url"
+          curl -sSL "$url" -o mihomo.gz
+          gunzip mihomo.gz && mv mihomo-* mihomo && chmod +x mihomo
+          ./mihomo -v
+
+      - name: Build rule sets
+        run: MIHOMO_BIN=$PWD/mihomo python3 tools/build.py --out out
+
+      - name: Push outputs to "meta" branch
+        run: |
+          cd out || exit 1
+          git init
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b meta
+          git add .
+          git commit -m "Built on $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
+          git remote add origin "https://${{ github.actor }}:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          git push -f -u origin meta
