@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""逐集构建器：同步上游 → 减 remove.txt → 加 add.txt → 去冗余 → 产出 .list 与 .mrs。
+"""逐集构建器：同步上游 → 减 remove.txt → 加 add.txt → 去冗余 → 产出 .list(text) / .yaml / .mrs 三种格式。
 
 每个规则集是 rules/<name>/ 一个目录：
   meta.yaml    name / behavior(domain|ipcidr) / description / sources(上游地址列表，可空)
@@ -10,14 +10,14 @@
 条目写法（domain）：  +.example.com = 后缀匹配；example.com = 全匹配
 条目写法（ipcidr）：  1.2.3.0/24 或 2001:db8::/32
 条目写法（classical）：不带目标的完整规则行，如 PROCESS-NAME,com.example.app
-  （进程名等规则只能用 classical 表达，mrs 装不下；这类集只产出 .list，不产 .mrs，
-  产出路径为 out/classical/<name>.list，条目保持写入顺序、不排序不剪枝）
+  （进程名等规则只能用 classical 表达，mrs 装不下；这类集产出 .list 与 .yaml，不产 .mrs，
+  产出路径为 out/classical/<name>.list / <name>.yaml，条目保持写入顺序、不排序不剪枝）
 上游文件支持 .mrs / .yaml(payload) / .txt/.list 文本（DOMAIN-SUFFIX,、IP-CIDR, 等
 classical 行会被转成对应条目；DOMAIN-KEYWORD / 正则类条目无法进入 mrs，直接报错）。
 
 产物布局与 bett-rules 的 meta 分支同构：
-  out/geo/geosite/<name>.list + <name>.mrs   (domain)
-  out/geo/geoip/<name>.list  + <name>.mrs    (ipcidr)
+  out/geo/geosite/<name>.list + <name>.yaml + <name>.mrs   (domain)
+  out/geo/geoip/<name>.list  + <name>.yaml  + <name>.mrs    (ipcidr)
 
 mrs 的编解码一律调用官方 mihomo 的 convert-ruleset，不自造格式实现。
 mihomo 二进制路径取环境变量 MIHOMO_BIN，缺省为 PATH 中的 mihomo。
@@ -162,6 +162,10 @@ def render_ipcidr(entries):
     return sorted(set(entries))
 
 
+def render_yaml(lines):
+    return "payload:\n" + "".join(f"  - '{line}'\n" for line in lines)
+
+
 def build_set(set_dir, out_dir, tmpdir):
     with open(os.path.join(set_dir, "meta.yaml"), encoding="utf-8") as f:
         meta = yaml.safe_load(f)
@@ -201,6 +205,8 @@ def build_set(set_dir, out_dir, tmpdir):
         os.makedirs(dest_dir, exist_ok=True)
         with open(os.path.join(dest_dir, f"{name}.list"), "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
+        with open(os.path.join(dest_dir, f"{name}.yaml"), "w", encoding="utf-8") as f:
+            f.write(render_yaml(lines))
     else:
         sub = "geosite" if behavior == "domain" else "geoip"
         dest_dir = os.path.join(out_dir, "geo", sub)
@@ -208,6 +214,8 @@ def build_set(set_dir, out_dir, tmpdir):
         list_path = os.path.join(dest_dir, f"{name}.list")
         with open(list_path, "w", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
+        with open(os.path.join(dest_dir, f"{name}.yaml"), "w", encoding="utf-8") as f:
+            f.write(render_yaml(lines))
         convert(behavior, "text", list_path, os.path.join(dest_dir, f"{name}.mrs"))
     print(f"{name} ({behavior}): 基底 {n_upstream} 条，-{n_removed} +{n_added}，最终 {len(lines)} 条")
 
