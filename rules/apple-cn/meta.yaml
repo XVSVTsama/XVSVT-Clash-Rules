@@ -1,0 +1,5 @@
+name: apple-cn
+behavior: domain
+description: 同步 DustinWin apple-cn
+sources:
+  - https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/apple-cn.mrs

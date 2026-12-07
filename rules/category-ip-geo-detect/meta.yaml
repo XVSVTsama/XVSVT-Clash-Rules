@@ -1,0 +1,5 @@
+name: category-ip-geo-detect
+behavior: domain
+description: 同步 bett-rules category-ip-geo-detect
+sources:
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-ip-geo-detect.mrs

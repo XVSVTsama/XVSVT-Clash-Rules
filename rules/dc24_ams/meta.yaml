@@ -1,0 +1,4 @@
+name: dc24_ams
+behavior: classical
+description: TGDC 实验分流：Telegram DC2/DC4（Amsterdam）CIDR，配置仓独有，自维护
+sources: []

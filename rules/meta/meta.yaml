@@ -1,0 +1,5 @@
+name: meta
+behavior: domain
+description: 同步 bett-rules meta，叠加自维护补充条目（原 meta-extra）
+sources:
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/meta.mrs

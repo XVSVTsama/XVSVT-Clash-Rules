@@ -1,0 +1,5 @@
+name: pikpak
+behavior: domain
+description: 同步 bett-rules pikpak
+sources:
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/pikpak.mrs

@@ -1,0 +1,5 @@
+name: geolocation-cn
+behavior: domain
+description: 同步 bett-rules geolocation-cn
+sources:
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/geolocation-cn.mrs

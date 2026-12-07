@@ -1,0 +1,5 @@
+name: echs_direct_ip
+behavior: ipcidr
+description: 同步 echs-top direct ip
+sources:
+  - https://raw.githubusercontent.com/echs-top/proxy/main/mrs/ip/direct.mrs

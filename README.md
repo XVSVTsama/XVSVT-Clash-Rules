@@ -25,6 +25,61 @@ rule-providers:
     interval: 86400
 ```
 
+## 规则集清单
+
+共 48 个集，与 [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) 的 rule-providers 一一对应。
+
+| 集 | 类型 | 说明 |
+|---|---|---|
+| `abema` | domain | 同步 bett-rules abema |
+| `ai-extra_ip` | ipcidr | 配置仓 🤖 AI大模型 组的直写 IP 段补充（Anthropic 等），无上游 |
+| `ai` | domain | 同步 bett-rules category-ai-!cn，叠加自维护补充条目（原 ai-extra） |
+| `apple-cn` | domain | 同步 DustinWin apple-cn |
+| `apple` | domain | 同步 bett-rules apple |
+| `apple_ip` | ipcidr | 同步 bett-rules geoip apple |
+| `bahamut` | domain | 同步 bett-rules bahamut |
+| `biliintl` | domain | 同步 bett-rules biliintl |
+| `category-ip-geo-detect` | domain | 同步 bett-rules category-ip-geo-detect |
+| `category-speedtest` | domain | 同步 bett-rules category-speedtest |
+| `category-speedtest@cn` | domain | 同步 bett-rules category-speedtest@cn |
+| `cn-additional` | domain | 同步 353355 cn-additional-list |
+| `connectcheck` | domain | 同步 bett-rules connectivity-check |
+| `dc1_mia` | classical | TGDC 实验分流：Telegram DC1/DC3（Miami）CIDR，配置仓独有，自维护 |
+| `dc24_ams` | classical | TGDC 实验分流：Telegram DC2/DC4（Amsterdam）CIDR，配置仓独有，自维护 |
+| `dc5_sin` | classical | TGDC 实验分流：Telegram DC5（Singapore）CIDR，配置仓独有，自维护 |
+| `discord` | domain | 同步 bett-rules discord |
+| `douyin` | domain | 同步 bett-rules douyin |
+| `echs_direct_ip` | ipcidr | 同步 echs-top direct ip |
+| `ehentai` | domain | 同步 bett-rules ehentai |
+| `fakeip-filter_domain` | domain | 同步 DustinWin fakeip-filter |
+| `finance` | domain | 金融支付合并集：同步 bett-rules category-cryptocurrency/mastercard/paypal/stripe/visa/wise 并去重 |
+| `games-cn` | domain | 同步 DustinWin games-cn |
+| `games` | domain | 同步 DustinWin games |
+| `geolocation-cn` | domain | 同步 bett-rules geolocation-cn |
+| `google` | domain | Google 合并集：同步 bett-rules google/google-gemini 与 DustinWin google-cn 并去重 |
+| `googlefcm` | domain | 同步 bett-rules googlefcm |
+| `line` | domain | 同步 bett-rules line |
+| `meta` | domain | 同步 bett-rules meta，叠加自维护补充条目（原 meta-extra） |
+| `microsoft-cn` | domain | 同步 DustinWin microsoft-cn |
+| `microsoft` | domain | 同步 bett-rules microsoft |
+| `microsoft_ip` | ipcidr | 同步 bett-rules geoip microsoft |
+| `netflix` | domain | 同步 bett-rules netflix |
+| `patreon` | domain | 同步 bett-rules patreon |
+| `pikpak` | domain | 同步 bett-rules pikpak |
+| `pixiv` | domain | 同步 bett-rules pixiv |
+| `private` | domain | 同步 bett-rules private |
+| `private_ip` | ipcidr | 同步 bett-rules geoip private |
+| `proxy@direct` | domain | 同步 echs-top proxy@direct |
+| `reddit` | domain | 同步 bett-rules reddit |
+| `spotify` | domain | 同步 bett-rules spotify |
+| `steam` | domain | 同步 bett-rules steam |
+| `steam_ip` | ipcidr | 同步 bett-rules geoip steam |
+| `telegram_domain` | domain | 同步 bett-rules telegram |
+| `telegramcidr` | ipcidr | 同步 reddishJade telegram@ip |
+| `TikTok` | domain | 同步 DustinWin tiktok |
+| `twitter-x-domain` | domain | 同步 bett-rules twitter |
+| `twitter-x-ip` | ipcidr | 同步 bett-rules geoip twitter |
+
 ## 规则集的组织
 
 每个规则集是 `rules/` 下的一个目录：

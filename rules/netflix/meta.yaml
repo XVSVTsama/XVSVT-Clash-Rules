@@ -1,0 +1,5 @@
+name: netflix
+behavior: domain
+description: 同步 bett-rules netflix
+sources:
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/netflix.mrs

@@ -1,0 +1,5 @@
+name: patreon
+behavior: domain
+description: 同步 bett-rules patreon
+sources:
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/patreon.mrs

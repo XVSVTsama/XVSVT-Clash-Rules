@@ -1,0 +1,4 @@
+name: dc1_mia
+behavior: classical
+description: TGDC 实验分流：Telegram DC1/DC3（Miami）CIDR，配置仓独有，自维护
+sources: []

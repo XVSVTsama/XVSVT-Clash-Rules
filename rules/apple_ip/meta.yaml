@@ -1,0 +1,5 @@
+name: apple_ip
+behavior: ipcidr
+description: 同步 bett-rules geoip apple
+sources:
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geoip/apple.mrs

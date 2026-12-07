@@ -1,0 +1,5 @@
+name: googlefcm
+behavior: domain
+description: 同步 bett-rules googlefcm
+sources:
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/googlefcm.mrs

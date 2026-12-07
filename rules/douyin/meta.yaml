@@ -1,0 +1,5 @@
+name: douyin
+behavior: domain
+description: 同步 bett-rules douyin
+sources:
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/douyin.mrs

@@ -1,0 +1,5 @@
+name: games
+behavior: domain
+description: 同步 DustinWin games
+sources:
+  - https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/games.mrs

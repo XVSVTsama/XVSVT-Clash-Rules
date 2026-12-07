@@ -1,0 +1,5 @@
+name: cn-additional
+behavior: domain
+description: 同步 353355 cn-additional-list
+sources:
+  - https://static-file-global.353355.xyz/rules/cn-additional-list.mrs

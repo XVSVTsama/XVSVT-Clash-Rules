@@ -1,0 +1,10 @@
+name: finance
+behavior: domain
+description: 金融支付合并集：同步 bett-rules category-cryptocurrency/mastercard/paypal/stripe/visa/wise 并去重
+sources:
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/category-cryptocurrency.mrs
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/mastercard.mrs
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/paypal.mrs
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/stripe.mrs
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/visa.mrs
+  - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/wise.mrs

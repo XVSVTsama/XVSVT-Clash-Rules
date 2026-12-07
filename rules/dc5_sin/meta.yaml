@@ -1,0 +1,4 @@
+name: dc5_sin
+behavior: classical
+description: TGDC 实验分流：Telegram DC5（Singapore）CIDR，配置仓独有，自维护
+sources: []
