@@ -1,0 +1,4 @@
+name: emby
+behavior: classical
+description: Emby 播放器进程分流名单（Android 包名与 Windows 进程名），自维护、无上游
+sources: []

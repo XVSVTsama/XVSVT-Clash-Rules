@@ -10,6 +10,7 @@
 | --- | --- |
 | 域名集 | `geo/geosite/<name>.mrs`、`geo/geosite/<name>.list` |
 | IP 集 | `geo/geoip/<name>.mrs`、`geo/geoip/<name>.list` |
+| 复合集（classical） | `classical/<name>.list`（无 mrs，见下） |
 
 在 mihomo 配置里引用（以 `example` 为例）：
 
@@ -40,6 +41,7 @@ rules/<name>/
 
 - domain 集：`+.example.com` 表示后缀匹配，`example.com` 表示全匹配，一行一条，`#` 开头为注释
 - ipcidr 集：一行一个 CIDR，如 `1.2.3.0/24`
+- classical 集：一行一条不带目标的完整规则，如 `PROCESS-NAME,com.example.app`。进程名这类规则只能用 classical 表达（mrs 只有 domain / ipcidr 两种），故这类集只产出 `.list` 文本、没有 `.mrs`；条目保持写入顺序，不排序、不剪枝。引用时 provider 写 `behavior: classical`、`format: text`
 - 上游文件支持 `.mrs`、`.yaml`（payload 形式）与 `.txt`/`.list` 文本；文本里的 `DOMAIN-SUFFIX,`、`DOMAIN,`、`IP-CIDR,` 行会被转成对应条目。`DOMAIN-KEYWORD`、正则类条目无法进入 mrs，构建会直接报错
 
 构建顺序：合并全部上游与 `entries.txt` → 减 `remove.txt` → 加 `add.txt` → 去重，并去掉被 `+.` 父域名覆盖的冗余条目 → 排序产出。

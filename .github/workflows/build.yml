@@ -37,7 +37,7 @@ jobs:
             | grep -E 'mihomo-linux-amd64-compatible-.*\.gz$' | head -1)
           echo "mihomo asset: $url"
           curl -sSL "$url" -o mihomo.gz
-          gunzip mihomo.gz && mv mihomo-* mihomo && chmod +x mihomo
+          gunzip mihomo.gz && chmod +x mihomo
           ./mihomo -v
 
       - name: Build rule sets
