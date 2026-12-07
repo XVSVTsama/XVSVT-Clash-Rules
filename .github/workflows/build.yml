@@ -9,6 +9,8 @@ on:
       - main
     paths-ignore:
       - "**/README.md"
+      - "geo/**"
+      - "classical/**"
 
 jobs:
   build:
@@ -43,14 +45,20 @@ jobs:
       - name: Build rule sets
         run: MIHOMO_BIN=$PWD/mihomo python3 tools/build.py --out out
 
-      - name: Push outputs to "meta" branch
+      - name: Commit outputs to "main" branch
         run: |
-          cd out || exit 1
-          git init
+          git fetch origin main
+          git rebase origin/main
+          rm -rf geo classical
+          cp -r out/geo geo
+          if [ -d out/classical ]; then cp -r out/classical classical; fi
           git config --local user.name "github-actions[bot]"
           git config --local user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b meta
-          git add .
-          git commit -m "Built on $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
-          git remote add origin "https://${{ github.actor }}:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
-          git push -f -u origin meta
+          git add -A -- geo || true
+          git add -A -- classical || true
+          if git diff --cached --quiet; then
+            echo "No product changes"
+          else
+            git commit -m "Built on $(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M')"
+            git push origin HEAD:main
+          fi

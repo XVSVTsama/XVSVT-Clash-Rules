@@ -35,7 +35,7 @@
 
 个人维护的 mihomo 规则集仓库。每个规则集可以同步上游、在上游基础上自定义增删条目，由 GitHub Actions 每日自动重建，产出 mihomo 的 `.mrs` 规则集（同时保留文本 `.list`）。
 
-构建产物发布在 `meta` 分支，布局与 bett-rules 一致：
+构建产物直接提交在 `main` 分支，布局与 bett-rules 一致：
 
 | 类型 | 路径 |
 |---|---|
@@ -53,7 +53,7 @@ rule-providers:
     type: http
     behavior: domain
     format: mrs
-    url: "https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/meta.mrs"
+    url: "https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/main/geo/geosite/meta.mrs"
     path: ./ruleset/meta.mrs
     interval: 86400
 ```
@@ -206,7 +206,7 @@ venn-beta
 
 ## 🛠️ 构建
 
-- 自动：GitHub Actions 每日 06:30（UTC+8）定时构建，推送 `main`（改 README 除外）或手动触发也会构建，结果强推到 `meta` 分支
+- 自动：GitHub Actions 每日 06:30（UTC+8）定时构建，推送 `main`（改 README 除外）或手动触发也会构建，结果提交回 `main` 分支
 - 本地：需要官方 mihomo 二进制做 mrs 编解码
 
 ```bash
