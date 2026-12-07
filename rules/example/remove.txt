@@ -1,3 +1,0 @@
-# 减条目：一行一条，须与基底条目逐字一致才生效。# 开头为注释。
-+.netflixinvestor.com
-+.netflixtechblog.com

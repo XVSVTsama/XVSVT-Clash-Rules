@@ -12,16 +12,16 @@
 | IP 集 | `geo/geoip/<name>.mrs`、`geo/geoip/<name>.list` |
 | 复合集（classical） | `classical/<name>.list`（无 mrs，见下） |
 
-在 mihomo 配置里引用（以 `example` 为例）：
+在 mihomo 配置里引用（以 `meta-extra` 为例）：
 
 ```yaml
 rule-providers:
-  example:
+  meta-extra:
     type: http
     behavior: domain
     format: mrs
-    url: "https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/example.mrs"
-    path: ./ruleset/example.mrs
+    url: "https://raw.githubusercontent.com/XVSVTsama/XVSVT-Clash-Rules/meta/geo/geosite/meta-extra.mrs"
+    path: ./ruleset/meta-extra.mrs
     interval: 86400
 ```
 
