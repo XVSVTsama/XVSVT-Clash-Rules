@@ -1,0 +1,11 @@
+# ♾️ Meta 组直写域名补充：一行一条，+. 前缀 = 后缀匹配，裸域名 = 全匹配。
++.muse.ai
+hatch-api.meta.ai
+api.meta.ai
+agent.meta.ai
++.metaaivm.com
+auth.meta.com
+meta.graph.meta.com
+edge-metaclaw-http.c10r.facebook.com
+shortwave.facebook.com
+node.hatch.one

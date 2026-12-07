@@ -1,0 +1,43 @@
+# 🤖 AI大模型 组直写域名补充：一行一条，+. 前缀 = 后缀匹配，裸域名 = 全匹配。
++.hark.com
++.wabi.ai
++.tabbyml.com
++.pickle.com
+api.anthropic.com
+console.anthropic.com
+statsig.anthropic.com
+status.anthropic.com
+sentry.anthropic.com
+support.anthropic.com
+mcp-proxy.anthropic.com
+platform.claude.com
+code.claude.com
+downloads.claude.ai
+bridge.claudeusercontent.com
+cdn.growthbook.io
+cdn.usefathom.com
+registry.npmjs.org
+storage.googleapis.com
+formulae.brew.sh
+http-intake.logs.us5.datadoghq.com
+browser-intake-us5-datadoghq.com
+servd-anthropic-website.b-cdn.net
+claudemcpclient.com
+claudemcpcontent.com
++.anthropic.com
++.claude.ai
++.claude.com
++.claudeusercontent.com
++.clau.de
++.modelcontextprotocol.io
+anthropic.com.cdn.cloudflare.net
+anthropic-com.ghost.io
++.sentry.io
++.statsigapi.net
+# 以下 5 条是原 DOMAIN-KEYWORD,datadog 与 DOMAIN-KEYWORD,sift 的近似：
+# 关键词匹配（域名任意位置含该词）无法进入 mrs，改为这两个服务自有域名树的后缀匹配，命中面收窄。
++.datadoghq.com
++.datadoghq.eu
++.datadog.com
++.sift.com
++.siftscience.com

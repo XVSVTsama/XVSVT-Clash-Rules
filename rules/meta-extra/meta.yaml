@@ -1,0 +1,4 @@
+name: meta-extra
+behavior: domain
+description: 配置仓 ♾️ Meta 组的直写域名补充（上游 bett meta 集之外的自维护条目），无上游
+sources: []
