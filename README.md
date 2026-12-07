@@ -32,7 +32,7 @@ rule-providers:
 | 集 | 类型 | 说明 |
 |---|---|---|
 | `abema` | domain | 同步 bett-rules abema |
-| `ai-extra_ip` | ipcidr | 配置仓 🤖 AI大模型 组的直写 IP 段补充（Anthropic 等），无上游 |
+| `ai_ip` | ipcidr | 配置仓 🤖 AI大模型 组的直写 IP 段补充（Anthropic 等），无上游 |
 | `ai` | domain | 同步 bett-rules category-ai-!cn，叠加自维护补充条目（原 ai-extra） |
 | `apple-cn` | domain | 同步 DustinWin apple-cn |
 | `apple` | domain | 同步 bett-rules apple |

@@ -1,4 +1,4 @@
-name: ai-extra_ip
+name: ai_ip
 behavior: ipcidr
 description: 配置仓 🤖 AI大模型 组的直写 IP 段补充（Anthropic 等），无上游
 sources: []
