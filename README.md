@@ -67,7 +67,7 @@ rule-providers:
 |---|---|---|
 | `abema` | domain | 同步 bett-rules abema |
 | `ai_ip` | ipcidr | 配置仓 🤖 AI大模型 组的直写 IP 段补充（Anthropic 等），无上游 |
-| `ai` | domain | 同步 bett-rules category-ai-!cn，叠加自维护补充条目（原 ai-extra） |
+| `ai` | domain | 同步 bett-rules category-ai-!cn，叠加自维护补充条目 |
 | `apple-cn` | domain | 同步 DustinWin apple-cn |
 | `apple` | domain | 同步 bett-rules apple |
 | `apple_ip` | ipcidr | 同步 bett-rules geoip apple |
@@ -93,7 +93,7 @@ rule-providers:
 | `google` | domain | Google 合并集：同步 bett-rules google/google-gemini 与 DustinWin google-cn 并去重 |
 | `googlefcm` | domain | 同步 bett-rules googlefcm |
 | `line` | domain | 同步 bett-rules line |
-| `meta` | domain | 同步 bett-rules meta，叠加自维护补充条目（原 meta-extra） |
+| `meta` | domain | 同步 bett-rules meta，叠加自维护补充条目 |
 | `microsoft-cn` | domain | 同步 DustinWin microsoft-cn |
 | `microsoft` | domain | 同步 bett-rules microsoft |
 | `microsoft_ip` | ipcidr | 同步 bett-rules geoip microsoft |
@@ -193,7 +193,7 @@ venn-beta
   set I["twitter-x-ip（bett-rules）"]
 ```
 
-`twitter-x-domain` 与 `twitter-x-ip` 分别承载域名与 IP 条目，均取自 bett-rules。此前另有 ipcidr 类型的 `twitter-x-ipcidr`：实际生效的是其中 8 条 IP 段；该集先后改用 MagicRule、bett-rules 的 geoip/twitter 数据，最终与 `twitter-x-ip` 指向同一文件、内容重复，现已移除，Twitter 的 IP 分流由 `twitter-x-ip` 承担。
+`twitter-x-domain` 与 `twitter-x-ip` 分别承载域名与 IP 条目，均取自 bett-rules。
 
 > 以上重合关系按各规则集的覆盖范围与来源判断（依据取自 `mihomo.yaml` 的 `rules:` 引用与注释）。
 
@@ -230,8 +230,6 @@ MIHOMO_BIN=/path/to/mihomo python3 tools/build.py --out out
 流水线形态参考了 [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat) 与 [appshubcc/bett-rules](https://github.com/appshubcc/bett-rules) 的「上游同步 + 增删名单 + 产物分支」做法；mrs 编解码由 [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) 官方内核的 `convert-ruleset` 完成。各规则集的上游来源见各自 `manifest.yaml`。
 
 ### 规则集作者与原项目
-
-以下名单自 XVSVT-Clash-Config 的致谢迁移而来：
 
 - [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat)
 - [DustinWin/ruleset_geodata](https://github.com/DustinWin/ruleset_geodata)
