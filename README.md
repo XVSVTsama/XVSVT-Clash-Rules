@@ -61,14 +61,13 @@ rule-providers:
 
 ## 🗂 规则集清单
 
-共 50 个集，与 [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) 的 rule-providers 一一对应。
+共 46 个集，与 [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) 的 rule-providers 一一对应。
 
 | 集 | 类型 | 说明 |
 |---|---|---|
 | `abema` | domain | 同步 bett-rules abema |
 | `ai_ip` | ipcidr | 配置仓 🤖 AI大模型 组的直写 IP 段补充（Anthropic 等），无上游 |
 | `ai` | domain | 同步 bett-rules category-ai-!cn，叠加自维护补充条目 |
-| `apple-cn` | domain | 同步 DustinWin apple-cn |
 | `apple` | domain | 同步 bett-rules apple |
 | `apple_ip` | ipcidr | 同步 bett-rules geoip apple |
 | `bahamut` | domain | 同步 bett-rules bahamut |
@@ -76,7 +75,7 @@ rule-providers:
 | `category-ip-geo-detect` | domain | 同步 bett-rules category-ip-geo-detect |
 | `category-speedtest` | domain | 同步 bett-rules category-speedtest |
 | `category-speedtest@cn` | domain | 同步 bett-rules category-speedtest@cn |
-| `cn-additional` | domain | 同步 353355 cn-additional-list，叠加配置仓直连域名补充条目 |
+| `cn` | domain | 国内直连合并集：同步 bett-rules geolocation-cn、353355 cn-additional-list 与 DustinWin apple-cn/microsoft-cn/games-cn 并去重，叠加配置仓直连域名补充条目 |
 | `connectcheck` | domain | 同步 bett-rules connectivity-check |
 | `dc1_mia` | ipcidr | TGDC 实验分流：Telegram DC1/DC3（Miami）CIDR，配置仓独有，自维护 |
 | `dc24_ams` | ipcidr | TGDC 实验分流：Telegram DC2/DC4（Amsterdam）CIDR，配置仓独有，自维护 |
@@ -89,14 +88,11 @@ rule-providers:
 | `fanqie_ip` | ipcidr | 番茄小说海外版广告 IP，配置仓 sub-rules/fanqie 迁移，自维护，无上游 |
 | `fanqie` | domain | 番茄小说海外版广告域名，配置仓 sub-rules/fanqie 迁移，自维护，无上游 |
 | `finance` | domain | 金融支付合并集：同步 bett-rules category-cryptocurrency/mastercard/paypal/stripe/visa/wise 并去重 |
-| `games-cn` | domain | 同步 DustinWin games-cn |
 | `games` | domain | 同步 DustinWin games |
-| `geolocation-cn` | domain | 同步 bett-rules geolocation-cn |
 | `google` | domain | Google 合并集：同步 bett-rules google/google-gemini 与 DustinWin google-cn 并去重 |
 | `googlefcm` | domain | 同步 bett-rules googlefcm |
 | `line` | domain | 同步 bett-rules line |
 | `meta` | domain | 同步 bett-rules meta，叠加自维护补充条目 |
-| `microsoft-cn` | domain | 同步 DustinWin microsoft-cn |
 | `microsoft` | domain | 同步 bett-rules microsoft |
 | `microsoft_ip` | ipcidr | 同步 bett-rules geoip microsoft |
 | `netflix` | domain | 同步 bett-rules netflix |
@@ -152,26 +148,26 @@ rules/<name>/
 ```mermaid
 venn-beta
   set G["geolocation-cn（bett-rules）"]
-  set A["cn-additional（353355 国内补充）"]
+  set A["cn-additional-list（353355 国内补充）"]
   set S["apple-cn / microsoft-cn / games-cn（DustinWin 平台国内集）"]
   union G,A
   union G,S
 ```
 
-`geolocation-cn` 与 `cn-additional` 有 2564 条完全重合、与 `games-cn` 有 310 条；`cn-additional` 与 `games-cn` 有 194 条；`apple-cn`、`microsoft-cn` 与其余三个各只有 1 条交集。五者同指 `DIRECT`，重合只增加体积，不改变结果。配置仓的补充直连域名（`+.ac.cn`、`+.xdf.cn` 等）已并入 `cn-additional` 的自维护补充条目。
+`cn` 集的五个上游来源彼此重合，构建时合并去重并剪掉被 `+.` 父域覆盖的条目，产物为单一国内直连集；配置仓的补充直连域名（`+.ac.cn`、`+.xdf.cn` 等）叠加在该集的自维护补充条目中。
 
 **2. 直连规则集与海外组规则集**
 
 ```mermaid
 venn-beta
-  set E["国内直连五件套"]
+  set E["cn（国内直连合并集）"]
   set P["apple（bett-rules）"]
   set M["microsoft（bett-rules）"]
   union E,P
   union E,M
 ```
 
-`apple` \/ `microsoft` 的国内部分落在 `apple-cn` \/ `microsoft-cn` 里，`rules` 把国内直连五件套排在海外组之前，重合部分先走 `DIRECT`；`games` 与 `games-cn` 同理。
+`apple` \/ `microsoft` \/ `games` 的国内部分落在 `cn` 里，`rules` 把 `cn` 排在海外组之前，重合部分先走 `DIRECT`。
 
 **3. 出海域名集的多个来源**
 
