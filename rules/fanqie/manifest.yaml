@@ -1,0 +1,4 @@
+name: fanqie
+behavior: domain
+description: 番茄小说海外版广告域名，配置仓 sub-rules/fanqie 迁移，自维护，无上游
+sources: []

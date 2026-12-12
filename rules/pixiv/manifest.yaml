@@ -1,6 +1,6 @@
 name: pixiv
 behavior: domain
-description: 同步 bett-rules pixiv
+description: 同步 bett-rules pixiv，叠加自维护补充条目
 sources:
   mrs:
     - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/pixiv.mrs

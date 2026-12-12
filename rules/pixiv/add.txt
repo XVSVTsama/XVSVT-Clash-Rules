@@ -1,0 +1,2 @@
+# 配置仓 sniffer / fake-ip-filter 直写域名补充：一行一条，+. 前缀 = 后缀匹配，裸域名 = 全匹配。
+pixshaft.com

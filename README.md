@@ -61,7 +61,7 @@ rule-providers:
 
 ## 🗂 规则集清单
 
-共 48 个集，与 [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) 的 rule-providers 一一对应。
+共 50 个集，与 [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) 的 rule-providers 一一对应。
 
 | 集 | 类型 | 说明 |
 |---|---|---|
@@ -76,7 +76,7 @@ rule-providers:
 | `category-ip-geo-detect` | domain | 同步 bett-rules category-ip-geo-detect |
 | `category-speedtest` | domain | 同步 bett-rules category-speedtest |
 | `category-speedtest@cn` | domain | 同步 bett-rules category-speedtest@cn |
-| `cn-additional` | domain | 同步 353355 cn-additional-list |
+| `cn-additional` | domain | 同步 353355 cn-additional-list，叠加配置仓直连域名补充条目 |
 | `connectcheck` | domain | 同步 bett-rules connectivity-check |
 | `dc1_mia` | ipcidr | TGDC 实验分流：Telegram DC1/DC3（Miami）CIDR，配置仓独有，自维护 |
 | `dc24_ams` | ipcidr | TGDC 实验分流：Telegram DC2/DC4（Amsterdam）CIDR，配置仓独有，自维护 |
@@ -86,6 +86,8 @@ rule-providers:
 | `echs_direct_ip` | ipcidr | 同步 echs-top direct ip |
 | `ehentai` | domain | 同步 bett-rules ehentai |
 | `fakeip-filter_domain` | domain | 同步 DustinWin fakeip-filter |
+| `fanqie_ip` | ipcidr | 番茄小说海外版广告 IP，配置仓 sub-rules/fanqie 迁移，自维护，无上游 |
+| `fanqie` | domain | 番茄小说海外版广告域名，配置仓 sub-rules/fanqie 迁移，自维护，无上游 |
 | `finance` | domain | 金融支付合并集：同步 bett-rules category-cryptocurrency/mastercard/paypal/stripe/visa/wise 并去重 |
 | `games-cn` | domain | 同步 DustinWin games-cn |
 | `games` | domain | 同步 DustinWin games |
@@ -100,7 +102,7 @@ rule-providers:
 | `netflix` | domain | 同步 bett-rules netflix |
 | `patreon` | domain | 同步 bett-rules patreon |
 | `pikpak` | domain | 同步 bett-rules pikpak |
-| `pixiv` | domain | 同步 bett-rules pixiv |
+| `pixiv` | domain | 同步 bett-rules pixiv，叠加自维护补充条目 |
 | `private` | domain | 同步 bett-rules private |
 | `private_ip` | ipcidr | 同步 bett-rules geoip private |
 | `proxy@direct` | domain | 同步 echs-top proxy@direct |
@@ -156,7 +158,7 @@ venn-beta
   union G,S
 ```
 
-`geolocation-cn` 与 `cn-additional` 有 2564 条完全重合、与 `games-cn` 有 310 条；`cn-additional` 与 `games-cn` 有 194 条；`apple-cn`、`microsoft-cn` 与其余三个各只有 1 条交集。五者同指 `DIRECT`，重合只增加体积，不改变结果。规则段里另有两条补充直连：`DOMAIN-SUFFIX,ac.cn`（中科院各所等 `*.ac.cn`）与 `DOMAIN-SUFFIX,xdf.cn`。
+`geolocation-cn` 与 `cn-additional` 有 2564 条完全重合、与 `games-cn` 有 310 条；`cn-additional` 与 `games-cn` 有 194 条；`apple-cn`、`microsoft-cn` 与其余三个各只有 1 条交集。五者同指 `DIRECT`，重合只增加体积，不改变结果。配置仓的补充直连域名（`+.ac.cn`、`+.xdf.cn` 等）已并入 `cn-additional` 的自维护补充条目。
 
 **2. 直连规则集与海外组规则集**
 

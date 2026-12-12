@@ -1,0 +1,12 @@
+# 配置仓直连域名补充：一行一条，+. 前缀 = 后缀匹配，裸域名 = 全匹配。
+gh-proxy.com
++.alipayeshop.com
++.ac.cn
++.xdf.cn
+clash.razord.top
+yacd.haishan.me
++.edgekey.net
+lumina.lumina00001.com
+gfwsb.yiku.xyz
+bsub.douyincdns.com
+sub.rinkitotokiku.online

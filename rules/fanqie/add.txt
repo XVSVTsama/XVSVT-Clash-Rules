@@ -1,0 +1,26 @@
+# 番茄小说海外版广告域名：一行一条，+. 前缀 = 后缀匹配，裸域名 = 全匹配。
+p6-ad-sign.byteimg.com
+p9-ad-sign.byteimg.com
+i.snssdk.com
+i-lq.snssdk.com
+dig.bdurl.net
+activity-ag.awemeughun.com
+mcs.snssdk.com
+tnc3-alisc1.snssdk.com
+security-lq.snssdk.com
+tnc3-aliec2.snssdk.com
+is.snssdk.com
+v6-novelapp.ixigua.com
+msync-im1-vip6-std.easemob.com
+apd-pcdnwxlogin.teg.tencent-cloud.net
+api.iegadp.qq.com
+sf3-ttcdn-tos.pstatp.com
+gurd.snssdk.com
++.pglstatp-toutiao.com
++.byteorge.com
++.bytegoofy.com
++.bytedance.com
++.pangolin-sdk-toutiao.com
++.pstatp.com
++.byteimg.com
++.snssdk.com
