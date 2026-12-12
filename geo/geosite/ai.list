@@ -11,6 +11,7 @@
 +.anthropic.team
 +.antigravity-unleash.goog
 +.antigravity.google
++.antigravity.google.com
 +.antspace.dev
 +.anythingllm.com
 +.arena.ai
@@ -172,6 +173,7 @@
 +.proactivebackend-pa.googleapis.com
 +.qoder.com
 +.qwen.ai
++.qwen.com
 +.qwenlm.ai
 +.robinfrontend-pa.googleapis.com
 +.searchgpt.com
@@ -201,12 +203,17 @@
 +.youmind.com
 +.youmind.site
 ai.google.dev
+aicode.clients.google.com
+aicode.clients6.google.com
+alkalicore-pa.clients.google.com
 alkalicore-pa.clients6.google.com
+alkalimakersuite-pa.clients.google.com
 alkalimakersuite-pa.clients6.google.com
 anthropic-com.ghost.io
 anthropic.com.cdn.cloudflare.net
 antigravity-pa.googleapis.com
 antigravity.googleapis.com
+antigravity.static.usercontent.goog
 appsgenaiserver-pa.clients.google.com
 appsgenaiserver-pa.clients6.google.com
 appsgenaiserver-pa.googleapis.com
@@ -242,4 +249,5 @@ production-openaicom-storage.azureedge.net
 registry.npmjs.org
 servd-anthropic-website.b-cdn.net
 storage.googleapis.com
+webchannel-alkalimakersuite-pa.clients.google.com
 webchannel-alkalimakersuite-pa.clients6.google.com
