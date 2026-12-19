@@ -1,0 +1,3 @@
+# Claude / Anthropic 直写域名补充：一行一条，+. 前缀 = 后缀匹配。
+anthropic-com.ghost.io
+anthropic.com.cdn.cloudflare.net

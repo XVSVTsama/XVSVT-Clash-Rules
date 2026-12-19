@@ -61,13 +61,19 @@ rule-providers:
 
 ## 🗂 规则集清单
 
-共 46 个集，与 [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) 的 rule-providers 一一对应。
+共 52 个集：43 个写入 [XVSVT-Clash-Config](https://github.com/XVSVTsama/XVSVT-Clash-Config) 的 rule-providers，3 个 Telegram DC 与 6 个 AI 细分集由脚本按开关注入。
 
 | 集 | 类型 | 说明 |
 |---|---|---|
 | `abema` | domain | 同步 bett-rules abema |
 | `ai_ip` | ipcidr | 配置仓 🤖 AI大模型 组的直写 IP 段补充（Anthropic 等），无上游 |
 | `ai` | domain | 同步 bett-rules category-ai-!cn，叠加自维护补充条目 |
+| `ai_claude` | domain | AI细分：Anthropic / Claude，同步 bett-rules anthropic，叠加自维护补充并剔除共享遥测 |
+| `ai_cn_overseas` | domain | AI细分：国产 AI 海外版，同步 bett-rules bytedance-ai-!cn，叠加自维护国产海外域名（不含编程平台） |
+| `ai_coding` | domain | AI细分：AI 编程 / Agent 平台，同步 bett-rules cursor / windsurf，叠加自维护平台域名 |
+| `ai_grok` | domain | AI细分：xAI / Grok，同步 bett-rules xai |
+| `ai_openai` | domain | AI细分：OpenAI / ChatGPT，同步 bett-rules openai，剔除共享遥测域名 |
+| `ai_perplexity` | domain | AI细分：Perplexity，同步 bett-rules perplexity |
 | `apple` | domain | 同步 bett-rules apple |
 | `apple_ip` | ipcidr | 同步 bett-rules geoip apple |
 | `bahamut` | domain | 同步 bett-rules bahamut |
@@ -192,6 +198,12 @@ venn-beta
 ```
 
 `twitter-x-domain` 与 `twitter-x-ip` 分别承载域名与 IP 条目，均取自 bett-rules。
+
+**5. AI 细分集与总集、平台集**
+
+`ai` 与 `ai_ip` 保持 AI 总集兜底；`ai_openai` / `ai_claude` / `ai_grok` / `ai_perplexity` / `ai_coding` / `ai_cn_overseas` 是六个细分集，配置仓把它们的规则排在 `ai_ip` / `ai` 之前，命中的域名走各自策略组，未命中的仍落回总集。
+
+`google` / `meta` / `microsoft` 在配置仓中仍排在 AI 规则之前：Gemini、Meta AI、Copilot 及 OpenAI Azure 资源等原本由平台组承接的域名保持原归属，不因 AI 细分而改变。`cn` 直连排在 AI 规则之前：`ai_cn_overseas` 只收国产海外版域名，与 `cn` 无交集，国内版 AI 继续直连。
 
 > 以上重合关系按各规则集的覆盖范围与来源判断（依据取自 `mihomo.yaml` 的 `rules:` 引用与注释）。
 

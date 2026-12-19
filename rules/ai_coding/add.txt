@@ -1,0 +1,15 @@
+# AI 编程 / Agent 平台直写域名补充：一行一条，+. 前缀 = 后缀匹配。
++.opencode.ai
++.openclaw.ai
++.clawhub.ai
++.openspec.dev
++.agentclientprotocol.com
++.cline.bot
++.devin.ai
++.kiro.dev
++.qoder.com
++.trae.ai
++.marscode.com
++.commandcode.ai
++.coderabbit.ai
++.context7.com

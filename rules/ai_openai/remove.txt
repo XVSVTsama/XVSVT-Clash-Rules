@@ -1,0 +1,6 @@
+# 共享遥测域名留在 ai 总集，不归入单一厂商细分组。
+browser-intake-datadoghq.com
+o207216.ingest.sentry.io
+o207216.ingest.us.sentry.io
+o33249.ingest.sentry.io
+o33249.ingest.us.sentry.io

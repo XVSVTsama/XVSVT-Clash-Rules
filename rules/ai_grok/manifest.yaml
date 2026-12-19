@@ -1,0 +1,6 @@
+name: ai_grok
+behavior: domain
+description: AI细分：xAI / Grok，同步 bett-rules xai
+sources:
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/xai.mrs

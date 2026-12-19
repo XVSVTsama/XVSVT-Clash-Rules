@@ -1,0 +1,9 @@
+# 国产 AI 海外版直写域名补充：一行一条，+. 前缀 = 后缀匹配。
++.qwen.ai
++.qwen.com
++.qwenlm.ai
++.kimi.ai
++.moonshot.ai
++.minimax.io
++.manus.im
++.manuscdn.com

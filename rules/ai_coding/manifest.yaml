@@ -1,0 +1,7 @@
+name: ai_coding
+behavior: domain
+description: AI细分：AI 编程 / Agent 平台，同步 bett-rules cursor / windsurf，叠加自维护平台域名
+sources:
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/cursor.mrs
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/windsurf.mrs

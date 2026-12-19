@@ -1,0 +1,3 @@
+# 字节系编程平台视作 AI 编程平台，改由 ai_coding 承接。
++.trae.ai
++.marscode.com

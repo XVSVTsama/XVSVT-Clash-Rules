@@ -1,0 +1,6 @@
+name: ai_cn_overseas
+behavior: domain
+description: AI细分：国产 AI 海外版，同步 bett-rules bytedance-ai-!cn，叠加自维护国产海外域名
+sources:
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/bytedance-ai-!cn.mrs

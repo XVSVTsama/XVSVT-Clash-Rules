@@ -1,0 +1,6 @@
+name: ai_perplexity
+behavior: domain
+description: AI细分：Perplexity，同步 bett-rules perplexity
+sources:
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/perplexity.mrs

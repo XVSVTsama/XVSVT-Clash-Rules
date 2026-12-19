@@ -1,0 +1,6 @@
+name: ai_openai
+behavior: domain
+description: AI细分：OpenAI / ChatGPT，同步 bett-rules openai，剔除共享遥测域名
+sources:
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/openai.mrs

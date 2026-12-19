@@ -1,0 +1,6 @@
+name: ai_claude
+behavior: domain
+description: AI细分：Anthropic / Claude，同步 bett-rules anthropic，叠加自维护补充并剔除共享遥测
+sources:
+  mrs:
+    - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/anthropic.mrs
