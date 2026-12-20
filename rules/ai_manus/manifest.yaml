@@ -1,6 +1,6 @@
 name: ai_manus
 behavior: domain
-description: AI细分：Manus AI Agent，同步 bett-rules manus
+description: AI细分：Manus AI Agent，同步 bett-rules manus（对应 🤖 AI-Manus）
 sources:
   mrs:
     - https://raw.githubusercontent.com/appshubcc/bett-rules/meta/geo/geosite/manus.mrs
