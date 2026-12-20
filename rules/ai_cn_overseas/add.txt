@@ -5,5 +5,3 @@
 +.kimi.ai
 +.moonshot.ai
 +.minimax.io
-+.manus.im
-+.manuscdn.com
