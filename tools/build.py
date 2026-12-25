@@ -25,6 +25,8 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
+import urllib.error
 import urllib.request
 
 import yaml
@@ -39,8 +41,24 @@ def fail(msg):
 
 def fetch(url, dest):
     req = urllib.request.Request(url, headers={"User-Agent": "XVSVT-Clash-Rules/build"})
-    with urllib.request.urlopen(req, timeout=60) as resp, open(dest, "wb") as f:
-        f.write(resp.read())
+    for attempt, delay in enumerate((0, 5, 15, 45)):
+        if delay:
+            time.sleep(delay)
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = resp.read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 and e.code < 500:
+                raise
+            err = e
+        except (urllib.error.URLError, OSError) as e:
+            err = e
+        if attempt == 3:
+            raise err
+        print(f"下载失败（第 {attempt + 1} 次）{url}: {err}，将重试", file=sys.stderr)
+    with open(dest, "wb") as f:
+        f.write(data)
 
 
 def convert(behavior, src_format, src, dst):
